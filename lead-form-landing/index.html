@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landing Page + Lead Automation - demo</title>
+<link rel="stylesheet" href="../shared/style.css">
+<style>
+  .browser{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+  .browser .bar-top{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#f1f3f7;border-bottom:1px solid var(--line)}
+  .browser .bar-top i{width:10px;height:10px;border-radius:50%;background:#d5d9e0;display:inline-block}
+  .browser .url{flex:1;margin-left:10px;background:#fff;border-radius:6px;padding:3px 10px;font-size:12px;color:var(--muted)}
+  .site{--b:#1f4e79}
+  .site header{display:flex;justify-content:space-between;align-items:center;padding:14px 28px}
+  .site header b{color:var(--b);font-size:18px}
+  .site .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;padding:28px;background:#f6f8fb}
+  .site h1{font-size:30px;line-height:1.15;margin:0 0 10px}
+  .site .lead{color:var(--muted)}
+  .site ul{list-style:none;padding:0} .site li{padding-left:24px;position:relative;margin:6px 0}
+  .site li:before{content:"✓";position:absolute;left:0;color:var(--b);font-weight:700}
+  .site .form{background:#fff;padding:20px;border-radius:12px;box-shadow:0 8px 30px rgba(20,40,80,.08)}
+  .site form{display:grid;gap:9px}
+  .site label{display:grid;gap:3px;font-weight:600;font-size:13px}
+  .site .consent{display:flex;gap:8px;font-weight:400}
+  .site button{padding:11px;border:0;border-radius:6px;background:var(--b);color:#fff;font-weight:700;font:inherit;font-weight:700;cursor:pointer}
+  .site .err{color:var(--bad);font-size:13px;min-height:18px}
+  .site .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:24px 28px}
+  .site .steps div{background:#f6f8fb;border-radius:10px;padding:14px;font-size:14px}
+  .hp{position:absolute;left:-9999px}
+  @media(max-width:1100px){.site .hero,.site .steps{grid-template-columns:1fr}}
+  .mail{border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px;background:#fff}
+  .mail .m-h{color:var(--muted);font-size:12px;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:6px}
+  .mail pre{white-space:pre-wrap;font:inherit;margin:0}
+  .toggle{display:flex;gap:8px;align-items:center;font-size:13px}
+  .sheet td,.sheet th{font-size:12px;padding:6px 8px}
+  .sheet th{background:#f1f5f9;text-transform:none;letter-spacing:0;color:#334155}
+  .sheet .rn{color:#94a3b8;background:#f8fafc;width:24px}
+  .sheet td{white-space:nowrap}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="back" href="../index.html">← All demos</a>
+  <div class="logo">WP</div>
+  <div><h1>Landing Page + Lead Automation</h1><div class="sub">WordPress form → Google Sheet row → email to you, with spam protection and no lost leads</div></div>
+  <div class="spacer"></div>
+  <span class="demo-badge">Demo · fictional business</span>
+</header>
+<main style="max-width:1400px">
+  <div class="hint">Fill in the form on the left (or press <b>Fill example lead</b>) and submit. On the right you see what happens behind the scenes. Try sending the same lead twice, switching on <b>Google is down</b>, or <b>Act like a spam bot</b>.</div>
+  <div class="grid" style="grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)">
+    <div class="browser">
+      <div class="bar-top"><i></i><i></i><i></i><div class="url">https://clearpath-consulting.example</div></div>
+      <div class="site">
+        <header><b>Clearpath Consulting</b><a href="#lead" style="font-weight:700;text-decoration:none;color:var(--b)">Book a free call</a></header>
+        <div class="hero">
+          <div>
+            <h1>Grow your small business without guessing.</h1>
+            <p class="lead">Practical strategy, pricing and operations advice for owner-run companies. One clear plan in 30 days.</p>
+            <ul><li>Free 30-minute consultation</li><li>Fixed-price projects, no retainers</li><li>Reply within one working day</li></ul>
+          </div>
+          <div class="form" id="lead">
+            <h3 style="margin:0 0 10px">Request a free consultation</h3>
+            <form id="form" novalidate>
+              <div class="hp"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+              <label>Name* <input name="name" autocomplete="name"></label>
+              <label>Email* <input name="email" type="email" autocomplete="email"></label>
+              <label>Phone <input name="phone" type="tel" autocomplete="tel"></label>
+              <label>Company <input name="company"></label>
+              <label>How can I help? <textarea name="message" rows="2" style="font-family:inherit"></textarea></label>
+              <label class="consent"><input type="checkbox" name="consent"> I agree to be contacted about my enquiry.</label>
+              <div class="err" id="err" role="alert"></div>
+              <button>Request a free consultation</button>
+            </form>
+          </div>
+        </div>
+        <div class="steps"><div><b>1. Free call</b><br>We look at where time and money leak.</div><div><b>2. Clear plan</b><br>Three priorities and the numbers behind them.</div><div><b>3. Support</b><br>Optional check-ins while you act on it.</div></div>
+      </div>
+    </div>
+
+    <div class="grid" style="align-content:start">
+      <div class="card">
+        <h2>Test controls</h2>
+        <div class="row">
+          <button class="btn sm" id="fill">Fill example lead</button>
+          <label class="toggle"><input type="checkbox" id="down"> Google is down</label>
+          <label class="toggle"><input type="checkbox" id="bot"> Act like a spam bot</label>
+          <button class="btn sm" id="retry" disabled>Run hourly retry now</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Google Sheet · Leads <span class="pill ok" id="sheet-count">0 rows</span></h2>
+        <div class="scroll"><table class="sheet" id="sheet"></table></div>
+      </div>
+      <div class="card">
+        <h2>Email to the owner</h2>
+        <div id="mail"><div class="empty small">No lead yet.</div></div>
+      </div>
+      <div class="card">
+        <h2>What happened</h2>
+        <div class="log" id="log"></div>
+      </div>
+    </div>
+  </div>
+  <p class="footer-note">Live version: a small WordPress plugin (works with Elementor or the block editor) + a Google Apps Script. No Zapier or Make subscription needed.</p>
+</main>
+<script src="../shared/ui.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

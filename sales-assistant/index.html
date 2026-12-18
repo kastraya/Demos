@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Sales Assistant - demo</title>
+<link rel="stylesheet" href="../shared/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="back" href="../index.html">← All demos</a>
+  <div class="logo">AI</div>
+  <div><h1>AI Sales Assistant</h1><div class="sub">Google Sheets → AI follow-up drafts → your approval → send → sheet updated</div></div>
+  <div class="spacer"></div>
+  <span class="demo-badge">Demo · fictional data</span>
+</header>
+<main>
+  <div class="hint">Try it: press <b>Find follow-ups</b>, then <b>Write drafts with AI</b>, edit or approve a draft, and <b>Send approved</b>. Watch the sheet update. Change the rules on the right and scan again.</div>
+
+  <div class="grid g4" style="margin-bottom:18px">
+    <div class="card stat"><div class="v" id="s-total">0</div><div class="l">Prospects in sheet</div></div>
+    <div class="card stat"><div class="v" id="s-due">0</div><div class="l">Need a follow-up</div></div>
+    <div class="card stat"><div class="v" id="s-pending">0</div><div class="l">Drafts waiting for approval</div></div>
+    <div class="card stat"><div class="v" id="s-sent">0</div><div class="l">Sent this session</div></div>
+  </div>
+
+  <div class="grid side">
+    <div class="card">
+      <h2>Prospects <span class="pill ok">Google Sheet · synced</span></h2>
+      <div class="row no-print" style="margin-bottom:12px">
+        <button class="btn primary" id="scan">Find follow-ups</button>
+        <button class="btn" id="draft" disabled>Write drafts with AI</button>
+        <button class="btn ok" id="send" disabled>Send approved</button>
+        <span class="spacer"></span>
+        <button class="btn sm" id="reset">Reset demo</button>
+      </div>
+      <div class="scroll"><table id="sheet"></table></div>
+    </div>
+    <div class="grid" style="align-content:start">
+      <div class="card">
+        <h2>Follow-up rules</h2>
+        <div class="grid" style="gap:12px">
+          <label class="f">Follow up after (days without contact)
+            <input type="range" id="r-days" min="1" max="14" value="4"><span class="small muted" id="r-days-v"></span></label>
+          <label class="f">Maximum follow-ups per lead
+            <input type="range" id="r-max" min="1" max="6" value="3"><span class="small muted" id="r-max-v"></span></label>
+          <label class="f">Tone of the emails
+            <select id="r-tone"><option>Friendly</option><option>Formal</option><option>Short and direct</option></select></label>
+          <div class="small muted">Never contacted again: Won, Lost, Do not contact. Leads without an email are skipped.</div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Activity</h2>
+        <div class="log" id="log"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h2>Approval queue <span class="muted small">Nothing is sent until you approve it</span></h2>
+    <div id="queue"><div class="empty">No drafts yet. Find follow-ups, then let the AI write them.</div></div>
+  </div>
+  <p class="footer-note">Live version: Python + Google Sheets API + Claude or OpenAI, sending through Gmail. This page simulates the flow in your browser.</p>
+</main>
+<script src="../shared/ui.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

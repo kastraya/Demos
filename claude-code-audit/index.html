@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code Setup Audit - demo</title>
+<link rel="stylesheet" href="../shared/style.css">
+<style>
+  .score{display:flex;align-items:center;gap:18px}
+  .score .big{font-size:48px;font-weight:800;letter-spacing:-.03em}
+  .finding{display:grid;grid-template-columns:78px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .finding:last-child{border:0}
+  .finding .fix{color:var(--muted);font-size:13px;margin-top:4px}
+  .finding .fix b{color:var(--ink)}
+  .files .tabs{margin-bottom:10px}
+  pre.code{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:14px;font-size:12.5px;overflow:auto;max-height:420px;margin:0;white-space:pre}
+  .ok-line{color:var(--ok);font-weight:600}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="back" href="../index.html">← All demos</a>
+  <div class="logo">CC</div>
+  <div><h1>Claude Code Setup Audit</h1><div class="sub">Find what slows Claude Code down or puts your shop at risk, then get a clean setup</div></div>
+  <div class="spacer"></div>
+  <span class="demo-badge">Demo · sample project</span>
+</header>
+<main>
+  <div class="hint">The boxes hold a typical messy setup. Press <b>Run audit</b>, then try fixing a line (for example delete the token from CLAUDE.md) and run it again. The audit runs in your browser; nothing is uploaded.</div>
+  <div class="grid g2">
+    <div class="card files" id="files">
+      <h2>Your project's Claude Code files</h2>
+      <div class="tabs">
+        <button data-tab="md" class="on">CLAUDE.md</button>
+        <button data-tab="settings">.claude/settings.json</button>
+        <button data-tab="mcp">.mcp.json</button>
+        <button data-tab="skills">Skills</button>
+      </div>
+      <div data-pane="md"><textarea id="f-md" rows="18"></textarea></div>
+      <div data-pane="settings" hidden><textarea id="f-settings" rows="18"></textarea></div>
+      <div data-pane="mcp" hidden><textarea id="f-mcp" rows="18"></textarea></div>
+      <div data-pane="skills" hidden>
+        <label class="f">Skill folders in .claude/skills/ (one per line, leave empty if none)<textarea id="f-skills" rows="6"></textarea></label>
+        <label class="f" style="margin-top:10px"><span><input type="checkbox" id="f-hookfile"> The hook script referenced in settings.json exists</span></label>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn primary" id="run">Run audit</button>
+        <button class="btn" id="load-messy">Load messy example</button>
+        <button class="btn" id="load-clean">Load fixed setup</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Audit report</h2>
+      <div class="score"><div><span class="big" id="score">–</span><span class="muted"> /100</span></div><div><div id="grade" class="pill">not run</div><div class="small muted" id="counts" style="margin-top:6px"></div></div></div>
+      <div id="findings" style="margin-top:8px;max-height:560px;overflow:auto"><div class="empty">Run the audit to see findings.</div></div>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card">
+      <h2>Product listing guard <span class="pill brand">hook that runs after every edit</span></h2>
+      <div class="small muted" style="margin-bottom:8px">When Claude edits a product file, this check runs automatically and sends any rule break straight back to Claude to fix.</div>
+      <textarea id="listing" rows="11"></textarea>
+      <div class="row" style="margin-top:10px"><button class="btn primary" id="check">Check listing</button><button class="btn" id="good">Load a good listing</button></div>
+      <div id="listing-out" class="answer" style="margin-top:10px"></div>
+    </div>
+    <div class="card">
+      <h2>What the fixed setup gives you</h2>
+      <ul class="small" style="padding-left:18px;margin:0">
+        <li><b>Short CLAUDE.md</b> with checkable rules, not "be careful!!!", so every session starts with the right context.</li>
+        <li><b>Permissions</b>: routine checks run without asking, publishing always asks, secrets can't be read.</li>
+        <li><b>Hooks</b>: a listing validator after each edit, a guard that blocks commands that would print secrets.</li>
+        <li><b>Skills</b>: <code>/new-listing</code> and <code>/image-check</code> so repeated jobs are one command.</li>
+        <li><b>MCP</b>: shop API connected with the token in an environment variable, never in the repo.</li>
+        <li><b>Authorised images only</b>: every image needs a licence row before it can be used.</li>
+      </ul>
+      <h3>Delivered as</h3>
+      <div class="small muted">A 30-minute review call, the cleaned files as a pull request, and a one-page "how to use it" for your team.</div>
+    </div>
+  </div>
+  <p class="footer-note">Uses only official Claude Code features (CLAUDE.md, settings permissions, hooks, skills, MCP). Sample tokens on this page are fake.</p>
+</main>
+<script src="../shared/ui.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

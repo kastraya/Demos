@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Assessment & Personalised Reports - demo</title>
+<link rel="stylesheet" href="../shared/style.css">
+<style>
+  .q{padding:14px 0;border-bottom:1px solid var(--line)}
+  .q:last-child{border:0}
+  .q .t{font-weight:600;margin-bottom:8px}
+  .q .sec{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--brand);font-weight:700}
+  .opts{display:flex;flex-wrap:wrap;gap:8px}
+  .opts label{border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer;font-size:14px;display:flex;gap:6px;align-items:center}
+  .opts label:has(input:checked){border-color:var(--brand);background:var(--brand-soft)}
+  .opts input{accent-color:var(--brand)}
+  .scale label{min-width:44px;justify-content:center}
+  .gauge{display:grid;place-items:center;position:relative}
+  .gauge .val{position:absolute;text-align:center}
+  .gauge .val b{font-size:38px;display:block;letter-spacing:-.03em}
+  .report h1{font-size:24px;margin:0}
+  .secrow{display:grid;grid-template-columns:140px 1fr 60px 100px;gap:12px;align-items:center;margin:10px 0}
+  @media(max-width:700px){.secrow{grid-template-columns:100px 1fr 44px}.secrow .pill{display:none}}
+  .delta{font-size:12px;font-weight:700}
+  .delta.up{color:var(--ok)} .delta.down{color:var(--bad)}
+  ol.plan li{margin:6px 0}
+  .kb{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="back" href="../index.html">← All demos</a>
+  <div class="logo">AI</div>
+  <div><h1>Assessment & Personalised Reports</h1><div class="sub">Questionnaire → weighted scores → AI analysis → PDF report → growing knowledge base</div></div>
+  <div class="spacer"></div>
+  <span class="demo-badge">Demo · fictional data</span>
+</header>
+<main id="root">
+  <div class="tabs">
+    <button data-tab="take" class="on">1. Take the assessment</button>
+    <button data-tab="report">2. Personal report</button>
+    <button data-tab="admin">3. Admin: knowledge base</button>
+    <button data-tab="config">4. How it is configured</button>
+  </div>
+
+  <section data-pane="take">
+    <div class="hint">Answer the 8 questions (or press <b>Fill sample answers</b>) and press <b>Get my report</b>. Scores, weights and wording all come from a config file, so a new assessment is a new file, not new code.</div>
+    <div class="grid side">
+      <div class="card">
+        <h2>Team Leadership Index <span class="pill brand">8 questions · 4 min</span></h2>
+        <form id="form"></form>
+        <div class="row" style="margin-top:14px">
+          <button class="btn primary" id="submit">Get my report</button>
+          <button class="btn" id="sample">Fill sample answers</button>
+        </div>
+      </div>
+      <div class="card" style="align-self:start">
+        <h2>What happens next</h2>
+        <ol class="small" style="padding-left:18px;margin:0">
+          <li>Each answer is scored 0-100 (ratings, multiple choice, situational).</li>
+          <li>Sections are weighted into one overall index with rating bands.</li>
+          <li>AI explains the scores, names strengths and development areas, and writes a 30-day plan.</li>
+          <li>Approved tips from other participants are added where they fit.</li>
+          <li>A PDF report is generated and emailed; the scores are frozen with the questionnaire version.</li>
+        </ol>
+        <h3>Customer accounts (in the full build)</h3>
+        <div class="small muted">Passwordless login, dashboard with past reports, single assessment or 12-month package with a second assessment after six months, paid through Stripe.</div>
+      </div>
+    </div>
+  </section>
+
+  <section data-pane="report" hidden>
+    <div id="report-empty" class="card empty">Take the assessment first.</div>
+    <div id="report" class="report" hidden></div>
+  </section>
+
+  <section data-pane="admin" hidden>
+    <div class="grid g2">
+      <div class="card">
+        <h2>Moderation queue</h2>
+        <div class="small muted" style="margin-bottom:12px">Open-text answers are anonymised automatically. Nothing reaches a report until you approve it.</div>
+        <div id="kb"></div>
+      </div>
+      <div class="card">
+        <h2>Try the anonymiser</h2>
+        <textarea id="anon-in" rows="5">I send my feedback to Mark at mark.j@example.com first, then call him on +44 7700 900123. See www.example.com/notes for my template.</textarea>
+        <h3>Stored as</h3>
+        <div id="anon-out" class="draft" style="margin:0"></div>
+        <h3>Knowledge base</h3>
+        <div class="row small"><span class="pill ok" id="kb-approved">0 approved</span><span class="pill warn" id="kb-pending">0 pending</span><span class="pill bad" id="kb-rejected">0 rejected</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-pane="config" hidden>
+    <div class="card">
+      <h2>assessment.json <span class="muted small">one file per product; change weights and the scores update</span></h2>
+      <div class="row" id="weights" style="margin-bottom:12px"></div>
+      <textarea id="config" rows="22" readonly></textarea>
+    </div>
+  </section>
+  <p class="footer-note">Full build: Python scoring + Claude analysis + PDF engine, with login, Stripe payments and an admin area. This page runs the scoring and report in your browser.</p>
+</main>
+<script src="../shared/ui.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

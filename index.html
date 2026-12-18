@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automation & AI demos</title>
+<meta name="description" content="Interactive demos: AI sales follow-ups, assessment reports, product costing, Claude Code audits and lead-capture landing pages.">
+<link rel="stylesheet" href="shared/style.css">
+<style>
+  .hero{padding:56px 28px 24px;max-width:1240px;margin:0 auto}
+  .hero h1{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;margin:0 0 10px}
+  .hero p{color:var(--muted);font-size:18px;max-width:720px;margin:0}
+  .demos{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:22px}
+  .demo{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);text-decoration:none;color:inherit;transition:.2s}
+  .demo:hover{transform:translateY(-3px);box-shadow:0 12px 34px rgba(16,24,40,.12)}
+  .demo img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid var(--line);background:#eef1f5}
+  .demo .body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .demo h2{margin:0;font-size:18px}
+  .demo ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px}
+  .demo .go{margin-top:auto;font-weight:700;color:var(--brand);padding-top:6px}
+  .tags{display:flex;gap:6px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>Automation & AI, shown working</h1>
+  <p>Click any demo and use it. Each one runs in your browser with fictional data, so you can see exactly what you'd get before we talk. The real versions connect to your Google Sheets, inbox, WordPress, Excel or AI account.</p>
+</div>
+<main style="padding-top:12px">
+  <div class="demos">
+    <a class="demo" href="sales-assistant/index.html">
+      <img src="screenshots/sales-assistant.png" alt="AI sales assistant dashboard">
+      <div class="body">
+        <div class="tags"><span class="pill brand">Google Sheets</span><span class="pill brand">AI</span><span class="pill brand">Gmail</span></div>
+        <h2>AI Sales Assistant</h2>
+        <ul><li>Finds leads that need a follow-up, with the reason</li><li>AI writes personalised emails in your tone</li><li>Nothing sends until you approve; the sheet updates itself</li></ul>
+        <div class="go">Open demo →</div>
+      </div>
+    </a>
+    <a class="demo" href="assessment-reports/index.html">
+      <img src="screenshots/assessment-reports.png" alt="Assessment report with index score">
+      <div class="body">
+        <div class="tags"><span class="pill brand">Questionnaires</span><span class="pill brand">AI analysis</span><span class="pill brand">PDF</span></div>
+        <h2>Assessments & Personalised Reports</h2>
+        <ul><li>Weighted scoring and an overall index from a config file</li><li>AI explains results and writes a 30-day plan</li><li>Moderated knowledge base that improves future reports</li></ul>
+        <div class="go">Open demo →</div>
+      </div>
+    </a>
+    <a class="demo" href="product-costing/index.html">
+      <img src="screenshots/product-costing.png" alt="Product costing sheet">
+      <div class="body">
+        <div class="tags"><span class="pill brand">Excel</span><span class="pill brand">ChatGPT / Claude</span><span class="pill brand">Import costing</span></div>
+        <h2>Product Costing & Pricing</h2>
+        <ul><li>Reads messy factory price sheets</li><li>Landed cost, gross-margin prices, freight and tariff what-ifs</li><li>Flags missing data instead of guessing; customer-safe offer file</li></ul>
+        <div class="go">Open demo →</div>
+      </div>
+    </a>
+    <a class="demo" href="claude-code-audit/index.html">
+      <img src="screenshots/claude-code-audit.png" alt="Claude Code audit report">
+      <div class="body">
+        <div class="tags"><span class="pill brand">Claude Code</span><span class="pill brand">MCP</span><span class="pill brand">E-commerce</span></div>
+        <h2>Claude Code Setup Audit</h2>
+        <ul><li>Finds leaked tokens, risky permissions, broken hooks</li><li>Clean CLAUDE.md, skills and hooks for product listings</li><li>Authorised-images-only check built in</li></ul>
+        <div class="go">Open demo →</div>
+      </div>
+    </a>
+    <a class="demo" href="lead-form-landing/index.html">
+      <img src="screenshots/lead-form-landing.png" alt="Landing page with lead form and Google Sheet">
+      <div class="body">
+        <div class="tags"><span class="pill brand">WordPress</span><span class="pill brand">Google Sheets</span><span class="pill brand">Email alerts</span></div>
+        <h2>Landing Page + Lead Automation</h2>
+        <ul><li>Responsive landing page with a lead form</li><li>Every lead lands in Google Sheets and your inbox</li><li>Spam protection, no duplicates, nothing lost if Google is down</li></ul>
+        <div class="go">Open demo →</div>
+      </div>
+    </a>
+  </div>
+  <p class="footer-note">All names, companies, prices and rates in these demos are fictional.</p>
+</main>
+</body>
+</html>

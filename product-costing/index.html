@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product Costing & Pricing - demo</title>
+<link rel="stylesheet" href="../shared/style.css">
+<style>
+  .stack{display:flex;height:22px;border-radius:6px;overflow:hidden;margin:8px 0 6px}
+  .stack i{display:block;height:100%}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px}
+  .legend span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:var(--c);vertical-align:-1px}
+  tbody tr{cursor:pointer} tbody tr:hover td{background:#fafbff}
+  tr.sel td{background:#eef3ff!important}
+  .ask{display:flex;gap:8px} .ask input{flex:1}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .chips button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 10px;font-size:12px;cursor:pointer}
+  .chips button:hover{border-color:var(--brand);color:var(--brand)}
+  .answer{margin-top:10px;font-size:14px;background:#f8fafc;border-radius:8px;padding:10px;min-height:42px}
+  .kv{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:14px}
+  .kv .num{font-weight:600}
+  #table td:first-child{white-space:nowrap} #table td:nth-child(2){min-width:180px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="back" href="../index.html">← All demos</a>
+  <div class="logo">€$</div>
+  <div><h1>Product Costing & Pricing</h1><div class="sub">Any factory price sheet → landed cost → gross-margin prices → Excel for you, clean offer for the customer</div></div>
+  <div class="spacer"></div>
+  <span class="demo-badge">Demo · fictional rates</span>
+</header>
+<main>
+  <div class="hint">Pick a factory quotation and a customer, move the margin and freight sliders, or type a question like <b>"Cost this for Customer B at 25%"</b>. Click any product for its cost breakdown and what-if answers.</div>
+
+  <div class="grid g2" style="margin-bottom:18px">
+    <div class="card">
+      <h2>Inputs</h2>
+      <div class="grid g2" style="gap:12px">
+        <label class="f">Manufacturer quotation
+          <select id="quote"><option value="A">Factory A · China (4 items)</option><option value="B">Factory B · Vietnam (4 items, messy)</option></select></label>
+        <label class="f">Customer
+          <select id="customer"></select></label>
+        <label class="f">Target gross margin <span id="m-v" class="muted"></span>
+          <input type="range" id="margin" min="10" max="50" value="30"></label>
+        <label class="f">Freight change <span id="f-v" class="muted"></span>
+          <input type="range" id="freight" min="-30" max="60" step="5" value="0"></label>
+        <label class="f">Country of origin
+          <select id="origin"><option value="">As quoted</option><option>China</option><option>Vietnam</option></select></label>
+        <label class="f">Or upload your own price sheet (.csv)
+          <input type="file" id="upload" accept=".csv" style="width:100%"></label>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Ask in plain English <span class="pill brand">ChatGPT / Claude front end</span></h2>
+      <form class="ask" id="ask"><input id="q" placeholder="e.g. If we offer $4.49 for MG-101, what is our margin?"><button class="btn primary">Ask</button></form>
+      <div class="chips" id="chips"></div>
+      <div class="answer" id="answer">The AI only picks the inputs. Every number comes from the approved formulas, never from the AI guessing.</div>
+    </div>
+  </div>
+
+  <div class="grid g4" style="margin-bottom:18px">
+    <div class="card stat"><div class="v" id="s-priced">0</div><div class="l">Products priced</div></div>
+    <div class="card stat"><div class="v" id="s-flag">0</div><div class="l">Need confirmation</div></div>
+    <div class="card stat"><div class="v" id="s-margin">0%</div><div class="l">Average gross margin</div></div>
+    <div class="card stat"><div class="v" id="s-terms">POE</div><div class="l" id="s-terms-l">Delivery terms</div></div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Costing sheet <span class="muted small" id="version"></span></h2>
+      <div class="scroll"><table id="table"></table></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn primary" id="dl-int">⬇ Internal costing (CSV)</button>
+        <button class="btn" id="dl-cust">⬇ Customer offer (no costs)</button>
+      </div>
+      <div class="small muted" style="margin-top:8px">Full build writes real Excel files with live formulas; the customer file never contains costs, margins or formulas.</div>
+    </div>
+    <div class="grid g2" style="align-items:start">
+      <div class="card" id="detail"><h2>Cost breakdown</h2><div class="empty">Click a product</div></div>
+      <div class="card"><h2>Flags</h2><div id="flags"></div></div>
+    </div>
+  </div>
+  <p class="footer-note">All rates, HTS codes and duties on this page are fictional. The system never invents a missing cost or tariff: it flags it.</p>
+</main>
+<script src="../shared/ui.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
